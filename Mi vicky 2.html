@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Un Mes de Magia</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+    <!-- Chosen Palette: Calm Harmony (Warm off-white, gentle dark gray, dusty rose accent) -->
+    <!-- Application Structure Plan: A single-page, vertical storytelling experience. The user "unfolds" the letter by scrolling. Starts with a closed card, then an interactive "30 moons" intro, followed by sections for the poem, interactive memories, and a forward-looking conclusion. This structure transforms passive reading into an engaging, paced journey of discovery, enhancing the emotional impact of the letter. -->
+    <!-- Visualization & Content Choices: The report's qualitative content is visualized metaphorically. "Treinta lunas" -> Goal: Inform -> 30 animated icons (HTML/CSS), Interaction: Sequential lighting up on scroll, Justification: Makes the time feel magical. "Memories" -> Goal: Explore -> Interactive icons (HTML/JS), Interaction: Click to reveal text, Justification: Makes memories tangible. "Poem" -> Goal: Engage -> Staggered fade-in text (JS/CSS), Justification: Emphasizes poetic rhythm. All visualizations are structural and animated, no data charts are used as they are inappropriate for the content. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        body {
+            background-color: #F7F3F0;
+            color: #4A4A4A;
+            font-family: 'Lato', sans-serif;
+        }
+        h1, h2, h3, blockquote {
+            font-family: 'Playfair Display', serif;
+        }
+        .accent-color {
+            color: #D4AFB9;
+        }
+        .accent-bg {
+            background-color: #D4AFB9;
+        }
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+        .is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .moon {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background-color: #e0d9d3;
+            transition: background-color 0.5s ease-in-out, box-shadow 0.5s ease-in-out;
+        }
+        .moon.lit {
+            background-color: #fffae0;
+            box-shadow: 0 0 10px #fffae0, 0 0 20px #fffae0;
+        }
+        .memory-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .memory-card.active {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <main class="container mx-auto px-4 py-8 md:py-16 max-w-3xl">
+
+        <header id="intro" class="text-center min-h-screen flex flex-col justify-center items-center">
+            <div class="fade-in">
+                <h1 class="text-5xl md:text-7xl font-bold tracking-tight">💌 Un Mes de Magia</h1>
+                <h2 class="text-xl md:text-2xl mt-4 text-gray-500">y el Comienzo de Todo</h2>
+                <p class="mt-8 text-lg">Para mi dulce Vicky</p>
+                <a href="#section1" class="mt-12 inline-block px-8 py-3 rounded-full text-white accent-bg shadow-lg hover:shadow-xl transition-shadow duration-300">
+                    Abrir la carta
+                </a>
+            </div>
+        </header>
+
+        <section id="section1" class="py-24 text-center">
+            <div class="fade-in">
+                <p class="text-xl leading-relaxed">
+                    Hoy, mientras el calendario marca nuestras primeras...
+                </p>
+                <h3 class="text-4xl accent-color my-6">treinta lunas</h3>
+                <div id="moons-container" class="flex flex-wrap justify-center gap-4 my-8 max-w-sm mx-auto">
+                </div>
+                <p class="text-xl leading-relaxed">
+                    ...desde que nuestros caminos se entrelazaron oficialmente, siento la necesidad de pausar el mundo para mirarte. Un mes... parece un suspiro fugaz en la eternidad, pero en realidad, es un universo completo que hemos construido solo tú y yo.
+                </p>
+            </div>
+        </section>
+
+        <hr class="border-t-2 border-dashed border-gray-300 my-16 fade-in">
+
+        <section class="py-16">
+            <div class="fade-in">
+                <h3 class="text-3xl md:text-4xl text-center font-semibold mb-12">La Poesía de un Comienzo</h3>
+                <p class="text-lg leading-relaxed mb-12 text-center max-w-2xl mx-auto">
+                    Antes de ti, mis días eran solo notas musicales esperando una melodía. Desde que llegaste, cada jornada es una sinfonía, un poema escrito con luz y paciencia.
+                </p>
+                <blockquote class="text-2xl md:text-3xl italic text-center border-l-4 border-pink-200 pl-6 md:pl-8 py-4 my-12 max-w-xl mx-auto">
+                    <p class="mb-4 fade-in">Eres el faro que encontré navegando en la calma.</p>
+                    <p class="mb-4 fade-in" style="transition-delay: 0.2s;">Eres la primera taza de café que me despierta el alma</p>
+                    <p class="fade-in" style="transition-delay: 0.4s;">y la última estrella que me arropa al dormir.</p>
+                </blockquote>
+            </div>
+        </section>
+
+        <section class="py-16">
+            <div class="fade-in text-center">
+                 <h3 class="text-3xl md:text-4xl font-semibold mb-6">Pequeños Hilos de Oro</h3>
+                 <p class="text-lg mb-12 max-w-2xl mx-auto">Son los momentos que tejen el tapiz de nuestro comienzo. Haz clic para recordar.</p>
+
+                <div class="flex flex-col md:flex-row justify-center items-center gap-8 mb-8">
+                    <div class="memory-card bg-white p-6 rounded-xl shadow-md cursor-pointer w-64 text-center" data-memory="risa">
+                        <div class="text-4xl mb-4">😂</div>
+                        <h4 class="text-lg font-semibold">Cada Risa</h4>
+                    </div>
+                    <div class="memory-card bg-white p-6 rounded-xl shadow-md cursor-pointer w-64 text-center" data-memory="mensaje">
+                         <div class="text-4xl mb-4">📱</div>
+                        <h4 class="text-lg font-semibold">Mensajes Nocturnos</h4>
+                    </div>
+                    <div class="memory-card bg-white p-6 rounded-xl shadow-md cursor-pointer w-64 text-center" data-memory="mano">
+                         <div class="text-4xl mb-4">🤝</div>
+                        <h4 class="text-lg font-semibold">Manos que se Buscan</h4>
+                    </div>
+                </div>
+                 <div id="memory-text-display" class="min-h-[100px] text-xl italic text-gray-600 flex items-center justify-center p-4 transition-opacity duration-500 opacity-0">
+                    <p></p>
+                 </div>
+                 <p class="text-lg leading-relaxed mt-8 max-w-2xl mx-auto">
+                    Me has enseñado que la felicidad no reside en los grandes eventos, sino en la paz que encuentro al saber que existes a mi lado. Gracias por la dulzura, por la comprensión y por hacer de la cotidianidad algo extraordinario.
+                </p>
+            </div>
+        </section>
+
+        <hr class="border-t-2 border-dashed border-gray-300 my-16 fade-in">
+
+        <section class="py-16 text-center">
+            <div class="fade-in">
+                <h3 class="text-3xl md:text-4xl font-semibold mb-6">El Prólogo de Nuestra Historia</h3>
+                <p class="text-lg leading-relaxed max-w-2xl mx-auto mb-8">
+                    Este primer mes es solo la promesa, el prólogo. Apenas hemos abierto el libro. Mi corazón sabe que vendrán capítulos más largos y hermosos, llenos de aventuras y descubrimientos mutuos.
+                </p>
+                <div class="text-6xl my-8">📖</div>
+                <p class="text-lg leading-relaxed max-w-2xl mx-auto">
+                    Espero con ansias dibujar cada página de esa historia a tu lado, desde el simple plan de una tarde de películas hasta los sueños más grandes que aún no nos atrevemos a nombrar.
+                </p>
+            </div>
+        </section>
+
+        <footer class="py-24 text-center">
+             <div class="fade-in">
+                <p class="text-3xl accent-color mb-6">Feliz primer mes, mi amor.</p>
+                <p class="text-2xl font-light mb-12">El mejor de mis comienzos eres tú.</p>
+                <p class="text-lg mt-12">Con todo el amor que cabe en estos treinta días<br>y el que crecerá en los que vienen,</p>
+                <p class="text-2xl mt-6" style="font-family: 'Playfair Display', serif;">Con amor, Tu pingüino</p>
+            </div>
+        </footer>
+
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const faders = document.querySelectorAll('.fade-in');
+            const moonsContainer = document.getElementById('moons-container');
+
+            const appearOptions = {
+                threshold: 0.2,
+                rootMargin: "0px 0px -50px 0px"
+            };
+
+            const appearOnScroll = new IntersectionObserver(function(entries, appearOnScroll) {
+                entries.forEach(entry => {
+                    if (!entry.isIntersecting) {
+                        return;
+                    } else {
+                        entry.target.classList.add('is-visible');
+                        if (entry.target.id === 'moons-container') {
+                            lightUpMoons();
+                        }
+                        appearOnScroll.unobserve(entry.target);
+                    }
+                });
+            }, appearOptions);
+
+            faders.forEach(fader => {
+                appearOnScroll.observe(fader);
+            });
+            
+            if (moonsContainer) {
+                appearOnScroll.observe(moonsContainer.parentElement);
+                for(let i = 0; i < 30; i++) {
+                    const moon = document.createElement('div');
+                    moon.classList.add('moon');
+                    moonsContainer.appendChild(moon);
+                }
+            }
+
+            function lightUpMoons() {
+                const moons = document.querySelectorAll('#moons-container .moon');
+                moons.forEach((moon, index) => {
+                    setTimeout(() => {
+                        moon.classList.add('lit');
+                    }, index * 70);
+                });
+            }
+            
+            const memoryCards = document.querySelectorAll('.memory-card');
+            const memoryTextDisplay = document.getElementById('memory-text-display');
+            const memoryTextP = memoryTextDisplay.querySelector('p');
+
+            const memoryTexts = {
+                risa: "Recuerdo cada risa que se escapa y nos une.",
+                mensaje: "Recuerdo cada mensaje a medianoche que acortaba la distancia.",
+                mano: "Recuerdo cada mano que busca a la otra, encontrando siempre su lugar."
+            };
+
+            memoryCards.forEach(card => {
+                card.addEventListener('click', () => {
+                    const memoryKey = card.dataset.memory;
+
+                    if (card.classList.contains('active')) {
+                        card.classList.remove('active');
+                        memoryTextDisplay.style.opacity = 0;
+                    } else {
+                        memoryCards.forEach(c => c.classList.remove('active'));
+                        card.classList.add('active');
+                        
+                        memoryTextDisplay.style.opacity = 0;
+                        setTimeout(() => {
+                            memoryTextP.textContent = memoryTexts[memoryKey];
+                            memoryTextDisplay.style.opacity = 1;
+                        }, 300);
+                    }
+                });
+            });
+
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    document.querySelector(this.getAttribute('href')).scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                });
+            });
+
+            const intro = document.getElementById('intro').querySelector('.fade-in');
+            setTimeout(() => {
+                intro.classList.add('is-visible');
+            }, 300);
+
+        });
+    </script>
+</body>
+</html>
